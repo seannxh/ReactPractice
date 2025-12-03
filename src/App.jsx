@@ -2,6 +2,7 @@ import { useState } from 'react'
 import TodoList from './components/TodoList'
 import TodoForm from './components/TodoForm'
 import { useTodos } from './services/useTodo'
+import CountriesPage from './components/countries'
 
 import './App.css'
 
@@ -11,8 +12,9 @@ function App() {
   return (
     <>
       <div>
-        <TodoForm addTodo={addTodos}/>
+        <TodoForm todos={todos} addTodo={addTodos}/>
         <TodoList todos={todos} toggleLike={toggleLike} toggleDone={toggleDone} deleteTodo={deleteTodo}/>
+        <CountriesPage/>
       </div>
     </>
   )

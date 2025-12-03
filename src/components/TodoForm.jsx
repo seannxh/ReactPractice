@@ -1,8 +1,17 @@
 import {useState} from "react";
+import { useDebounce } from "./search/debounce";
 
 
-function TodoForm({addTodo}){
+
+function TodoForm({todos, addTodo}){
 const [text, setText] = useState("");
+
+    const debounceQuery = useDebounce(text, 400);
+
+    const filteredTodo = todos.filter(
+        (todo) => todo.text.toLowerCase().includes(debounceQuery.toLowerCase()))
+
+        
     const handleInputChange = (e) => {
         setText(e.target.value)
     }
@@ -25,6 +34,12 @@ const [text, setText] = useState("");
                     />
                     <button type="submit">Submit</button>
                 </form>
+
+                <ul>
+                    {filteredTodo.map(todo => <li key={todo.id}>
+                        {todo.text}
+                    </li>)}
+                </ul>
             </div>
         </>
     )
