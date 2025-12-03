@@ -21,7 +21,7 @@ export default function CountriesPage() {
 useEffect(()=> {
     const fetchData = async () => {
         try{
-            //const res = await fetch(fakeFetchCountries());
+            const res = await fetch(fakeFetchCountries());
             const data = await fakeFetchCountries();
             setCountries(data);
         }catch(error){
